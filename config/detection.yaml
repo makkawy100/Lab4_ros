@@ -1,0 +1,24 @@
+/image_publisher:
+  ros__parameters:
+    source: video
+    video_path: ''          # empty: use the bundled sample clip
+    camera_index: 0
+    fps: 0.0                # 0: match video/camera FPS
+    max_width: 640          # 0: keep original resolution
+    loop: true
+    frame_id: camera
+    topic: /image_raw
+
+/detection_node:
+  ros__parameters:
+    image_topic: /image_raw
+    annotated_topic: /image_with_detection
+    bbox_topic: /raw_detection
+    cascade_path: ''        # empty: use the bundled cascade
+    scale_factor: 1.2
+    min_neighbors: 10
+    min_size_px: 90
+    equalize_histogram: true
+    estimate_pose: true
+    face_width: 0.16        # m, assumed face width for the distance estimate
+    hfov_deg: 62.0          # camera horizontal field of view
